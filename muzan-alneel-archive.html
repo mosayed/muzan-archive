@@ -1,0 +1,784 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>مزن النيل — أرشيف الكتابات والمقابلات</title>
+<meta name="description" content="فهرس شامل لكتابات ومقابلات الباحثة والناشطة السودانية مزن النيل (Muzan Alneel)" />
+<style>
+  :root {
+    --bg: #faf9f6;
+    --surface: #ffffff;
+    --border: #e8e4dc;
+    --border-strong: #ccc8be;
+    --text: #1a1916;
+    --text-muted: #6b6860;
+    --text-faint: #9e9b94;
+    --accent: #1a6b4a;
+    --accent-light: #e6f4ed;
+    --blue: #1a4a8a;
+    --blue-light: #e8f0fb;
+    --amber: #7a4d0a;
+    --amber-light: #fdf3e3;
+    --purple: #4a2d8a;
+    --purple-light: #f0ecfb;
+    --coral: #8a2a1a;
+    --coral-light: #fbeae7;
+    --pink: #7a1a48;
+    --pink-light: #fbeaf3;
+    --font-ar: 'Segoe UI', 'Tahoma', 'Arial', sans-serif;
+    --font-en: 'Georgia', 'Times New Roman', serif;
+    --radius: 6px;
+    --radius-lg: 10px;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #141412;
+      --surface: #1e1d1a;
+      --border: #2e2c28;
+      --border-strong: #3e3c37;
+      --text: #f0ede6;
+      --text-muted: #a0998f;
+      --text-faint: #6b6860;
+      --accent: #4db88a;
+      --accent-light: #0f3324;
+      --blue: #6ba3e8;
+      --blue-light: #0f2040;
+      --amber: #e8a83a;
+      --amber-light: #3a2608;
+      --purple: #a08ae8;
+      --purple-light: #1e1540;
+      --coral: #e87060;
+      --coral-light: #3a1208;
+      --pink: #e870a0;
+      --pink-light: #3a0820;
+    }
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--font-ar);
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+    min-height: 100vh;
+  }
+
+  a { color: var(--blue); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+
+  /* ── Layout ── */
+  .page {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+  }
+
+  /* ── Header ── */
+  .site-header {
+    border-bottom: 1px solid var(--border);
+    padding: 3rem 0 2rem;
+    margin-bottom: 2.5rem;
+  }
+
+  .header-rule {
+    width: 48px;
+    height: 3px;
+    background: var(--accent);
+    border-radius: 2px;
+    margin-bottom: 1.5rem;
+  }
+
+  .site-header h1 {
+    font-size: clamp(1.6rem, 4vw, 2.2rem);
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    color: var(--text);
+    line-height: 1.2;
+    margin-bottom: 0.25rem;
+  }
+
+  .site-header .en-name {
+    font-family: var(--font-en);
+    font-size: clamp(1rem, 2.5vw, 1.3rem);
+    font-style: italic;
+    color: var(--text-muted);
+    margin-bottom: 1.25rem;
+    display: block;
+  }
+
+  .bio {
+    font-size: 0.95rem;
+    color: var(--text-muted);
+    max-width: 600px;
+    line-height: 1.75;
+    margin-bottom: 1.5rem;
+  }
+
+  .meta-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.25rem;
+    align-items: center;
+  }
+
+  .meta-item {
+    font-size: 0.82rem;
+    color: var(--text-faint);
+  }
+
+  .meta-item strong {
+    color: var(--text-muted);
+    font-weight: 600;
+  }
+
+  .meta-item a {
+    color: var(--accent);
+  }
+
+  .badge-total {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    background: var(--accent-light);
+    color: var(--accent);
+    font-size: 0.8rem;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 99px;
+  }
+
+  /* ── Controls ── */
+  .controls {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: var(--bg);
+    padding: 1rem 0;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 2rem;
+  }
+
+  .search-wrap {
+    position: relative;
+    margin-bottom: 0.75rem;
+  }
+
+  .search-icon {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--text-faint);
+    pointer-events: none;
+    font-size: 1rem;
+  }
+
+  #search {
+    width: 100%;
+    padding: 10px 38px 10px 14px;
+    font-family: var(--font-ar);
+    font-size: 0.95rem;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-lg);
+    background: var(--surface);
+    color: var(--text);
+    transition: border-color 0.15s;
+  }
+
+  #search:focus {
+    outline: none;
+    border-color: var(--accent);
+  }
+
+  #search::placeholder { color: var(--text-faint); }
+
+  .filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    align-items: center;
+  }
+
+  .filter-label {
+    font-size: 0.78rem;
+    color: var(--text-faint);
+    margin-left: 4px;
+  }
+
+  .pill {
+    font-family: var(--font-ar);
+    font-size: 0.78rem;
+    padding: 5px 12px;
+    border: 1px solid var(--border-strong);
+    border-radius: 99px;
+    cursor: pointer;
+    background: var(--surface);
+    color: var(--text-muted);
+    transition: all 0.15s;
+    white-space: nowrap;
+  }
+
+  .pill:hover { border-color: var(--accent); color: var(--accent); }
+
+  .pill.active-article { background: var(--accent-light); border-color: var(--accent); color: var(--accent); }
+  .pill.active-interview { background: var(--blue-light); border-color: var(--blue); color: var(--blue); }
+  .pill.active-report { background: var(--amber-light); border-color: var(--amber); color: var(--amber); }
+  .pill.active-book { background: var(--purple-light); border-color: var(--purple); color: var(--purple); }
+  .pill.active-video { background: var(--coral-light); border-color: var(--coral); color: var(--coral); }
+  .pill.active-arabic { background: var(--pink-light); border-color: var(--pink); color: var(--pink); }
+
+  /* ── Results count ── */
+  .results-count {
+    font-size: 0.82rem;
+    color: var(--text-faint);
+    margin-bottom: 1.25rem;
+  }
+
+  /* ── Year group ── */
+  .year-group { margin-bottom: 2.5rem; }
+
+  .year-heading {
+    font-family: var(--font-en);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text-faint);
+    padding-bottom: 0.6rem;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 0;
+  }
+
+  /* ── Item ── */
+  .item {
+    padding: 1.1rem 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .item:last-child { border-bottom: none; }
+
+  .item-top {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 4px;
+  }
+
+  .item-title {
+    flex: 1;
+    min-width: 200px;
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--blue);
+    line-height: 1.45;
+    text-decoration: none;
+  }
+
+  .item-title:hover { text-decoration: underline; }
+  .item-title.no-link { color: var(--text); cursor: default; }
+  .item-title.no-link:hover { text-decoration: none; }
+
+  .tag {
+    font-size: 0.72rem;
+    font-weight: 600;
+    padding: 3px 9px;
+    border-radius: 99px;
+    white-space: nowrap;
+    flex-shrink: 0;
+    margin-top: 3px;
+  }
+
+  .tag-article  { background: var(--accent-light);  color: var(--accent);  }
+  .tag-interview{ background: var(--blue-light);    color: var(--blue);    }
+  .tag-report   { background: var(--amber-light);   color: var(--amber);   }
+  .tag-book     { background: var(--purple-light);  color: var(--purple);  }
+  .tag-video    { background: var(--coral-light);   color: var(--coral);   }
+  .tag-arabic   { background: var(--pink-light);    color: var(--pink);    }
+
+  .item-en-title {
+    font-family: var(--font-en);
+    font-style: italic;
+    font-size: 0.82rem;
+    color: var(--text-faint);
+    margin-bottom: 4px;
+  }
+
+  .item-meta {
+    font-size: 0.8rem;
+    color: var(--text-faint);
+    margin-bottom: 5px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .item-meta .outlet { color: var(--text-muted); font-weight: 500; }
+
+  .item-desc {
+    font-size: 0.87rem;
+    color: var(--text-muted);
+    line-height: 1.6;
+  }
+
+  .item-collab {
+    font-size: 0.8rem;
+    color: var(--text-faint);
+    font-style: italic;
+    margin-top: 3px;
+  }
+
+  /* ── No results ── */
+  .no-results {
+    text-align: center;
+    padding: 3rem 0;
+    color: var(--text-faint);
+    font-size: 0.95rem;
+  }
+
+  /* ── Footer ── */
+  .site-footer {
+    border-top: 1px solid var(--border);
+    padding: 1.5rem 0 3rem;
+    margin-top: 3rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+
+  .footer-note {
+    font-size: 0.8rem;
+    color: var(--text-faint);
+  }
+
+  .footer-links {
+    display: flex;
+    gap: 1rem;
+  }
+
+  .footer-links a {
+    font-size: 0.8rem;
+    color: var(--text-faint);
+  }
+
+  .footer-links a:hover { color: var(--accent); }
+
+  /* ── Responsive ── */
+  @media (max-width: 600px) {
+    .site-header { padding: 2rem 0 1.5rem; }
+    .meta-row { gap: 0.75rem; }
+    .item-title { font-size: 0.95rem; }
+    .controls { padding: 0.75rem 0; }
+  }
+</style>
+</head>
+<body>
+
+<div class="page">
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="header-rule"></div>
+    <h1>مزن النيل</h1>
+    <span class="en-name">Muzan Alneel</span>
+    <p class="bio">
+      مهندسة وباحثة وناشطة سودانية. تكتب في السياسة الصناعية، التنمية الشعبية، والسياسة السودانية.
+      المديرة المؤسِّسة لـ ISTinaD (مركز الابتكار والعلوم والتكنولوجيا للتنمية الشعبية – السودان)،
+      وزميلة باحثة في معهد Transnational Institute.
+    </p>
+    <div class="meta-row">
+      <span class="badge-total">&#9632; <span id="total-count">—</span> مادة موثّقة</span>
+      <span class="meta-item"><strong>النطاق الزمني:</strong> 2019–2026</span>
+      <span class="meta-item">Twitter: <a href="https://twitter.com/MuzanAlneel" target="_blank">@MuzanAlneel</a></span>
+      <span class="meta-item">ISTinaD: <a href="https://www.tni.org/en/profile/muzan-alneel" target="_blank">TNI Profile</a></span>
+    </div>
+  </header>
+
+  <!-- Controls -->
+  <div class="controls">
+    <div class="search-wrap">
+      <span class="search-icon">&#128269;</span>
+      <input type="text" id="search" placeholder="ابحث في العناوين والمنابر والمواضيع…" oninput="render()" />
+    </div>
+    <div class="filters">
+      <span class="filter-label">تصفية:</span>
+      <div id="filter-btns"></div>
+    </div>
+  </div>
+
+  <!-- Count -->
+  <p class="results-count" id="count-line"></p>
+
+  <!-- List -->
+  <div id="list"></div>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <span class="footer-note">آخر تحديث: أبريل 2026 — فهرس غير رسمي، قابل للمشاركة والتحديث</span>
+    <div class="footer-links">
+      <a href="https://twitter.com/MuzanAlneel" target="_blank">Twitter</a>
+      <a href="https://www.tni.org/en/profile/muzan-alneel" target="_blank">TNI</a>
+      <a href="https://jacobin.com/author/muzan-alneel" target="_blank">Jacobin</a>
+      <a href="https://africanarguments.org/author/muzan-alneel/" target="_blank">African Arguments</a>
+    </div>
+  </footer>
+
+</div>
+
+<script>
+const ITEMS = [
+  {
+    year: 2026, month: "يناير",
+    title: "Back to the Future: Nyerere's Vision of Industrial Development and Lessons for Today's Global South",
+    titleAr: "عودةٌ إلى المستقبل: رؤية نيريري للتنمية الصناعية ودروسها للجنوب العالمي",
+    type: "article",
+    outlet: "Transnational Institute",
+    url: "https://www.tni.org/en/article/back-to-the-future",
+    desc: "Julius Nyerere's model of people-centred development — its achievements, limits, and urgent lessons for the Global South.",
+    collab: "مع Gussai H. Sheikheldin"
+  },
+  {
+    year: 2025, month: "مايو",
+    title: "From Struggle to Strategy: Lessons from Micro and Small-Scale Manufacturers in Wartime Sudan",
+    titleAr: "من النضال إلى الاستراتيجية: دروس من المصنّعين الصغار في السودان زمن الحرب",
+    type: "article",
+    outlet: "African Arguments",
+    url: "https://africanarguments.org/2025/05/from-struggle-to-strategy-lessons-from-micro-and-small-scale-manufacturers-in-wartime-sudan/",
+    desc: "بحث ميداني حول كيفية تكيّف المصانع الصغيرة والبقاء في ظل الحرب — إنتاج شعبي كبديل للدولة الغائبة.",
+  },
+  {
+    year: 2025, month: "مايو",
+    title: "Building Resistance in Sudan's Civil War — interview",
+    type: "interview",
+    outlet: "Socialist Worker",
+    url: "https://socialistworker.co.uk/in-depth/building-resistance-in-sudans-civil-war-interview-with-muzan-alneel/",
+    desc: "On the civil war, revolutionary resistance committees, the humanitarian crisis, and the way forward for Sudanese people.",
+  },
+  {
+    year: 2024, month: "أكتوبر",
+    title: "Sudan: Revolution, War and Imperialism",
+    type: "article",
+    outlet: "International Socialism",
+    url: "https://isj.org.uk/sudan-revolution-war-and-imperialism/",
+    desc: "Based on her talk at the Marxism Festival 2024 in London — a structural analysis of the counter-revolutionary war and the role of imperialism.",
+  },
+  {
+    year: 2024, month: "أكتوبر",
+    title: "Lessons from the Intersections of Sudan and Palestine in Politics, Media, and Organizing",
+    type: "article",
+    outlet: "Mondoweiss",
+    url: "https://mondoweiss.net/author/muzan-alneel/",
+    desc: "Connecting the struggles of Sudan and Palestine and drawing lessons for global solidarity organizing.",
+  },
+  {
+    year: 2024, month: "يوليو",
+    title: "Marxism Festival 2024 — talk on Sudan: Revolution, War and Imperialism",
+    type: "video",
+    outlet: "International Socialism / London",
+    url: "https://isj.org.uk/sudan-revolution-war-and-imperialism/",
+    desc: "Live public talk at the Marxism Festival in London, subsequently published as a full essay in International Socialism.",
+  },
+  {
+    year: 2023, month: "مايو",
+    title: "There Can Be No Peace in Sudan Without the Democratic Empowerment of Its People",
+    type: "article",
+    outlet: "Jacobin",
+    url: "https://jacobin.com/2023/05/sudan-war-diplomacy-democracy-organizing-neighborhood-resistance-committees",
+    desc: "لماذا الطريق الوحيد للسلام يمر عبر لجان المقاومة الشعبية — لا عبر الدبلوماسية الغربية أو النخب الوطنية.",
+  },
+  {
+    year: 2023, month: "مايو",
+    title: "The Sudan Conflict — interview with TNI",
+    type: "interview",
+    outlet: "Transnational Institute",
+    url: "https://www.tni.org/en/article/the-sudan-conflict",
+    desc: "On the roots of the SAF–RSF war, the role of national and international elites, and why resistance committees remain the only credible alternative.",
+  },
+  {
+    year: 2023, month: "يناير",
+    title: "A Revolutionary Way of Doing Politics Is Taking Shape in Sudan",
+    type: "interview",
+    outlet: "New Politics",
+    url: "https://newpol.org/issue_post/a-revolutionary-way-of-doing-politics-is-taking-shape-in-sudan/",
+    desc: "أربع سنوات بعد الثورة: الدور المتطور للجان المقاومة كصوت سياسي للشارع.",
+  },
+  {
+    year: 2022, month: "",
+    title: "The Everyday Politics of Sudan's Tax System: Identifying Prospects for Reform",
+    titleAr: "السياسة اليومية للنظام الضريبي السوداني: آفاق الإصلاح",
+    type: "report",
+    outlet: "PeaceRep",
+    url: "https://www.tni.org/en/profile/muzan-alneel",
+    desc: "تقرير بحثي مشترك على مبادرات الشفافية الضريبية كفرصة لإثبات جدّية الحكومة المدنية.",
+    collab: "تقرير مشترك"
+  },
+  {
+    year: 2022, month: "",
+    title: "People-Centered Evaluation of Industrial Policy in Post-Revolution Sudan",
+    titleAr: "تقييم شعبي للسياسة الصناعية في السودان ما بعد الثورة",
+    type: "report",
+    outlet: "10th Int. Conference for Appropriate Technology",
+    url: "https://www.tni.org/en/profile/muzan-alneel",
+    desc: "ورقة بحثية اختيرت ضمن أفضل أوراق المؤتمر — السياسة الصناعية من منظور قاعدي.",
+  },
+  {
+    year: 2022, month: "أبريل",
+    title: "The Charters of Sudan's Political Landscape",
+    type: "article",
+    outlet: "TIMEP",
+    url: "https://timep.org/2022/04/26/the-charters-of-sudans-political-landscape/",
+    desc: "تحليل الميثاقَين السياسيَّين الصادرَين عن لجان المقاومة وتأثيرهما على المشهد السياسي السوداني.",
+  },
+  {
+    year: 2022, month: "ربيع",
+    title: "Interview: Prospects for Revolutionaries in Sudan",
+    type: "interview",
+    outlet: "International Socialism",
+    url: "http://isj.org.uk/interview-revolutionaries-in-sudan/",
+    desc: "On the path forward for the revolutionary movement after the October 2021 military coup.",
+    collab: "مع Mohamed Abdelrahman"
+  },
+  {
+    year: 2022, month: "",
+    title: "France24 — interview on Sudan",
+    type: "video",
+    outlet: "France24",
+    url: "https://www.youtube.com/watch?v=UQQ9fDYK4NA",
+    desc: "تلفزيوني: مقابلة على قناة France24 حول المشهد السياسي السوداني.",
+  },
+  {
+    year: 2022, month: "",
+    title: "PBS — interview on Sudan",
+    type: "video",
+    outlet: "PBS",
+    url: "https://www.youtube.com/watch?v=TWJhBUR4DwA",
+    desc: "تلفزيوني: مقابلة على شبكة PBS الأمريكية حول الثورة السودانية والحكم العسكري.",
+  },
+  {
+    year: 2022, month: "",
+    title: "Financial Times — featured analyst (two pieces)",
+    type: "article",
+    outlet: "Financial Times",
+    url: "https://www.ft.com/content/f3e4674d-74f4-4e13-8c41-eab2255720e4",
+    desc: "Featured as a leading voice on Sudan in major Financial Times reporting on the political and economic crisis.",
+  },
+  {
+    year: 2021, month: "ديسمبر",
+    title: "Why the Burhan-Hamdok Deal Will Not Stabilise Sudan",
+    type: "article",
+    outlet: "Al Jazeera",
+    url: "https://www.aljazeera.com/opinions/2021/12/20/why-the-burhan-hamdok-deal-will-not-stabilise-sudan",
+    desc: "لماذا يجب على المجتمع الدولي الاستجابة لرفض الشعب السوداني الصريح لاتفاقية البرهان-حمدوك.",
+  },
+  {
+    year: 2021, month: "ديسمبر",
+    title: "Sudan: Revolution and Counter-Revolution",
+    type: "article",
+    outlet: "The Elephant",
+    url: "https://www.theelephant.info/opinion/2021/12/10/sudan-revolution-and-counter-revolution/",
+    desc: "تحليل التوتر بين مقاومة الشارع وحكومة المشاركة الانتقالية — ولماذا تصطفّ النخب مع العسكر.",
+  },
+  {
+    year: 2021, month: "ديسمبر",
+    title: "The Evolution of Sudan's Popular Political Forces",
+    type: "article",
+    outlet: "MERIP — Middle East Report",
+    url: "https://www.merip.org/2021/12/the-evolution-of-sudans-popular-political-forces/",
+    desc: "تحليل تاريخي وبنيوي للقوى الشعبية في السودان من سقوط البشير حتى انقلاب أكتوبر 2021.",
+  },
+  {
+    year: 2021, month: "نوفمبر",
+    title: "The People of Sudan Don't Want to Share Power With Their Military Oppressors",
+    type: "article",
+    outlet: "Jacobin",
+    url: "https://jacobin.com/2021/11/sudan-revolution-coup-strikes-power-sharing-protests",
+    desc: "رفض لجان المقاومة للاتفاق الانقلابي، ومطالبتها بحكم مدني كامل دون مشاركة العسكر.",
+  },
+  {
+    year: 2021, month: "أكتوبر",
+    title: "'It Hasn't Fallen Yet': Lessons from the Sudanese Revolution",
+    type: "article",
+    outlet: "ROAPE / Transnational Institute",
+    url: "https://roape.net/2021/10/27/it-hasnt-fallen-yet-the-rule-is-military-still-lessons-from-the-sudanese-revolution/",
+    desc: "مقالها المرجعي الأكثر تداولاً — تحليل دور السياسات النيوليبرالية ورأس المال الخليجي والتدخل الغربي في أزمة السودان.",
+  },
+  {
+    year: 2021, month: "أكتوبر",
+    title: "Why 'It Hasn't Fallen Yet'? — book chapter",
+    titleAr: "لماذا «ما سقطت بعد»؟ — فصل في كتاب جماعي",
+    type: "book",
+    outlet: "The Arab Uprising: A Decade of Struggle — TNI",
+    url: "https://www.tni.org/en/profile/muzan-alneel",
+    desc: "فصل في أنطولوجيا TNI عن الربيع العربي بعد عقد — دروس الثورة السودانية للحركات الشعبية.",
+  },
+  {
+    year: 2021, month: "أكتوبر",
+    title: "Sudan's Next Industrial Revolution",
+    type: "article",
+    outlet: "African Arguments",
+    url: "https://africanarguments.org/author/muzan-elneel/",
+    desc: "السياسة الصناعية والتكنولوجيا كأدوات للتنمية الشعبية في السودان ما بعد الثورة.",
+    collab: "مع Gussai Sheikheldin"
+  },
+  {
+    year: 2021, month: "",
+    title: "TIMEP Sudan analyses — multiple pieces",
+    titleAr: "تحليلات TIMEP المتعددة — السودان",
+    type: "article",
+    outlet: "TIMEP",
+    url: "https://timep.org/author/malneel/",
+    desc: "سلسلة تحليلات حول الاقتصاد السوداني، لجان المقاومة، إصلاح الضرائب، والتحولات السياسية.",
+  },
+  {
+    year: 2021, month: "",
+    title: "Al Jazeera English — interview on Sudan",
+    type: "video",
+    outlet: "Al Jazeera English",
+    url: "https://www.youtube.com/watch?v=kcLlwd-GYUk",
+    desc: "مقابلة تلفزيونية على قناة الجزيرة الإنجليزية حول الأزمة السياسية في السودان.",
+  },
+  {
+    year: 2021, month: "",
+    title: "Sudan Bokra TV — interview (Arabic)",
+    type: "video",
+    outlet: "Sudan Bokra TV",
+    url: "https://www.youtube.com/watch?v=rEgZvYNsKsg",
+    desc: "مقابلة بالعربية حول التطورات السياسية في السودان.",
+    titleAr: "مقابلة تلفزيونية على قناة سودان بكره"
+  },
+  {
+    year: 2020, month: "ديسمبر",
+    title: "Which Way Forward for Sudanese Resistance?",
+    type: "interview",
+    outlet: "Spring Magazine",
+    url: "https://springmag.ca/which-way-forward-for-sudanese-resistance",
+    desc: "On unions, resistance committees, and the challenges of organising after the transitional government's failures.",
+  },
+  {
+    year: 2019, month: "",
+    title: "كتابات ومدونات مبكرة — المرحلة الأولى",
+    title: "Early Arabic writings on the December revolution (2019)",
+    titleAr: "كتابات ومدونات مبكرة — ثورة ديسمبر 2018",
+    type: "arabic",
+    outlet: "منصات متعددة",
+    url: "https://twitter.com/MuzanAlneel",
+    desc: "كتابات عربية مبكرة على منصات التواصل الاجتماعي حول ثورة ديسمبر 2018 والأوضاع الاقتصادية والتنظيم الشعبي.",
+  },
+];
+
+const TYPE_LABELS = {
+  article: "مقال",
+  interview: "مقابلة",
+  report: "تقرير",
+  book: "فصل كتاب",
+  video: "فيديو",
+  arabic: "عربي"
+};
+
+let activeFilters = new Set();
+
+function init() {
+  document.getElementById("total-count").textContent = ITEMS.length;
+  const container = document.getElementById("filter-btns");
+  Object.keys(TYPE_LABELS).forEach(type => {
+    const btn = document.createElement("button");
+    btn.className = "pill";
+    btn.dataset.type = type;
+    btn.textContent = TYPE_LABELS[type];
+    btn.onclick = () => {
+      if (activeFilters.has(type)) {
+        activeFilters.delete(type);
+        btn.className = "pill";
+      } else {
+        activeFilters.add(type);
+        btn.className = `pill active-${type}`;
+      }
+      render();
+    };
+    container.appendChild(btn);
+  });
+  render();
+}
+
+function render() {
+  const q = document.getElementById("search").value.toLowerCase().trim();
+  let items = ITEMS.slice();
+
+  if (activeFilters.size) {
+    items = items.filter(i => activeFilters.has(i.type));
+  }
+
+  if (q) {
+    items = items.filter(i =>
+      (i.title || "").toLowerCase().includes(q) ||
+      (i.titleAr || "").toLowerCase().includes(q) ||
+      (i.desc || "").toLowerCase().includes(q) ||
+      (i.outlet || "").toLowerCase().includes(q) ||
+      String(i.year).includes(q)
+    );
+  }
+
+  items.sort((a, b) => b.year - a.year || (b.month || "").localeCompare(a.month || ""));
+
+  const countEl = document.getElementById("count-line");
+  countEl.textContent = `${items.length} نتيجة`;
+
+  const list = document.getElementById("list");
+
+  if (!items.length) {
+    list.innerHTML = '<div class="no-results">لا توجد نتائج مطابقة — جرّب تعديل البحث.</div>';
+    return;
+  }
+
+  let html = "";
+  let lastYear = null;
+
+  items.forEach(item => {
+    if (item.year !== lastYear) {
+      if (lastYear !== null) html += "</div>";
+      html += `<div class="year-group"><div class="year-heading">${item.year}</div>`;
+      lastYear = item.year;
+    }
+
+    const displayTitle = item.titleAr || item.title;
+    const titleEl = item.url
+      ? `<a class="item-title" href="${item.url}" target="_blank" rel="noopener">${displayTitle}</a>`
+      : `<span class="item-title no-link">${displayTitle}</span>`;
+
+    const enTitle = item.titleAr
+      ? `<div class="item-en-title">${item.title}</div>`
+      : "";
+
+    const monthStr = item.month ? `${item.month} ${item.year}` : String(item.year);
+
+    html += `
+      <div class="item">
+        <div class="item-top">
+          ${titleEl}
+          <span class="tag tag-${item.type}">${TYPE_LABELS[item.type]}</span>
+        </div>
+        ${enTitle}
+        <div class="item-meta">
+          <span class="outlet">${item.outlet}</span>
+          <span>${monthStr}</span>
+        </div>
+        ${item.desc ? `<div class="item-desc">${item.desc}</div>` : ""}
+        ${item.collab ? `<div class="item-collab">${item.collab}</div>` : ""}
+      </div>`;
+  });
+
+  if (lastYear !== null) html += "</div>";
+  list.innerHTML = html;
+}
+
+init();
+</script>
+</body>
+</html>
